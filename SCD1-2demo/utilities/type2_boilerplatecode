@@ -1,0 +1,10 @@
+CREATE OR REFRESH STREAMING TABLE catalog.schema.table;
+CREATE FLOW flowname
+AS AUTO CDC INTO catalog.schema.table
+
+FROM STREAM (catalog.schema.table)
+    KEYS (id)
+    APPLY AS VALUE
+    SEQUENCE BY cdate
+    COLUMNS * EXCEPT (col)
+    STORED AS SCD TYPE 1/2;
